@@ -6,18 +6,27 @@
   "bugs": {
     "url": "https://github.com/reqied/react-urfu-project-81/issues"
   },
+  "license": "ISC",
+  "author": "reqied",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/reqied/react-urfu-project-81.git"
   },
-  "license": "ISC",
-  "author": "reqied",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "lint": "oxlint src __tests__",
+    "format": "oxfmt --write src __tests__",
+    "format:check": "oxfmt --check src __tests__",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
   },
   "devDependencies": {
-    "typescript": "7.0.2"
+    "@vitest/coverage-v8": "5.1.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   }
 }

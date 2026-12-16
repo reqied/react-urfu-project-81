@@ -36,3 +36,5 @@ cd react-urfu-project-81
 ## О Хекслете
 
 [Хекслет](https://ru.hexlet.io/) — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
+
+[![CI](https://github.com/reqied/react-urfu-project-81/actions/workflows/ci.yml/badge.svg)](https://github.com/reqied/react-urfu-project-81/actions/workflows/ci.yml)
