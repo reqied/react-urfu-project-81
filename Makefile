@@ -18,7 +18,7 @@ lint:
 	npm run format:check
 
 lint-fix:
-	npm run lint:fix
+	npm run lint-fix
 
 typecheck:
 	npm run typecheck
