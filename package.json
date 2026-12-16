@@ -1,0 +1,23 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "HTML form generator",
+  "homepage": "https://github.com/reqied/react-urfu-project-81#readme",
+  "bugs": {
+    "url": "https://github.com/reqied/react-urfu-project-81/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/reqied/react-urfu-project-81.git"
+  },
+  "license": "ISC",
+  "author": "reqied",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}
