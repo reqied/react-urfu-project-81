@@ -1,8 +1,12 @@
 import { Tag } from "./Tag.js";
 
+type Attributes = Record<string, string | number>;
+
 interface InputOptions {
   as?: "input" | "textarea";
-  [key: string]: string | number;
+  [key: string]: string | number | Attributes | undefined;
+  label?: string;
+  labelHtml?: Attributes;
 }
 
 export class FormBuilder {
@@ -16,7 +20,20 @@ export class FormBuilder {
     }
 
     const value = this.template[name]!;
-    const { as = "input", ...attributes } = options;
+    const {
+      as = "input",
+      label = name.charAt(0).toUpperCase() + name.slice(1),
+      labelHtml = {},
+      ...rest
+    } = options;
+    const attributes: Attributes = {};
+
+    for (const [key, value] of Object.entries(rest)) {
+      if (typeof value === "string" || typeof value === "number") {
+        attributes[key] = value;
+      }
+    }
+    this.fields.push(new Tag("label", { for: name, ...labelHtml }, label));
 
     if (as === "textarea") {
       this.fields.push(
@@ -46,5 +63,9 @@ export class FormBuilder {
 
   toString(): string {
     return this.fields.join("");
+  }
+
+  submit(value: string = "Save") {
+    this.fields.push(new Tag("input", { type: "submit", value }));
   }
 }
