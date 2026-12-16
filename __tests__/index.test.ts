@@ -1,28 +1,28 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import HexletCode from "../src";
+import HexletCode from "../src/index.js";
+
+function fixture(name: string): string {
+  return readFileSync(new URL(`./__fixtures__/${name}.txt`, import.meta.url), "utf8").trimEnd();
+}
 
 const template = { name: "rob", job: "hexlet", gender: "m" };
 
 describe("formFoe tests", () => {
   it("empty form", () => {
     const form = HexletCode.formFor(template, {}, () => {});
-    expect(form).toBe('<form action="#" method="post"></form>');
+    expect(form).toBe(fixture("empty"));
   });
   it("user endpoint", () => {
     const form = HexletCode.formFor(template, { url: "/users" }, () => {});
-    expect(form).toBe('<form action="/users" method="post"></form>');
+    expect(form).toBe(fixture("endpoint"));
   });
   it("creates a text input", () => {
     const form = HexletCode.formFor(template, {}, (f) => {
       f.input("name");
     });
 
-    expect(form).toBe(
-      '<form action="#" method="post">' +
-        '<label for="name">Name</label>' +
-        '<input name="name" type="text" value="rob">' +
-        "</form>",
-    );
+    expect(form).toBe(fixture("input"));
   });
 
   it("creates a textarea with default attributes", () => {
@@ -30,12 +30,7 @@ describe("formFoe tests", () => {
       f.input("job", { as: "textarea" });
     });
 
-    expect(form).toBe(
-      '<form action="#" method="post">' +
-        '<label for="job">Job</label>' +
-        '<textarea cols="20" rows="40" name="job">hexlet</textarea>' +
-        "</form>",
-    );
+    expect(form).toBe(fixture("textarea"));
   });
 
   it("creates multiple fields in the specified order", () => {
@@ -44,14 +39,7 @@ describe("formFoe tests", () => {
       f.input("job", { as: "textarea" });
     });
 
-    expect(form).toBe(
-      '<form action="#" method="post">' +
-        '<label for="name">Name</label>' +
-        '<input name="name" type="text" value="rob">' +
-        '<label for="job">Job</label>' +
-        '<textarea cols="20" rows="40" name="job">hexlet</textarea>' +
-        "</form>",
-    );
+    expect(form).toBe(fixture("multiple"));
   });
 
   it("adds custom input attributes", () => {
@@ -60,14 +48,7 @@ describe("formFoe tests", () => {
       f.input("job");
     });
 
-    expect(form).toBe(
-      '<form action="#" method="post">' +
-        '<label for="name">Name</label>' +
-        '<input name="name" type="text" value="rob" class="user-input">' +
-        '<label for="job">Job</label>' +
-        '<input name="job" type="text" value="hexlet">' +
-        "</form>",
-    );
+    expect(form).toBe(fixture("attributes"));
   });
 
   it("overrides default textarea attributes", () => {
@@ -75,12 +56,7 @@ describe("formFoe tests", () => {
       f.input("job", { as: "textarea", rows: 50, cols: 50 });
     });
 
-    expect(form).toBe(
-      '<form action="#" method="post">' +
-        '<label for="job">Job</label>' +
-        '<textarea cols="50" rows="50" name="job">hexlet</textarea>' +
-        "</form>",
-    );
+    expect(form).toBe(fixture("dimensions"));
   });
 
   it("creates an input with an empty value", () => {
@@ -88,12 +64,7 @@ describe("formFoe tests", () => {
       f.input("name");
     });
 
-    expect(form).toBe(
-      '<form action="#" method="post">' +
-        '<label for="name">Name</label>' +
-        '<input name="name" type="text" value="">' +
-        "</form>",
-    );
+    expect(form).toBe(fixture("empty-value"));
   });
 
   it("throws an error for a missing field", () => {
@@ -111,7 +82,7 @@ describe("formFoe tests", () => {
       f.submit();
     });
 
-    expect(form).toBe('<form action="#" method="post"><input type="submit" value="Save"></form>');
+    expect(form).toBe(fixture("submit"));
   });
 
   it("creates a submit button with custom text", () => {
@@ -119,7 +90,7 @@ describe("formFoe tests", () => {
       f.submit("Wow");
     });
 
-    expect(form).toBe('<form action="#" method="post"><input type="submit" value="Wow"></form>');
+    expect(form).toBe(fixture("custom-submit"));
   });
 
   it("creates a custom label", () => {
@@ -127,12 +98,7 @@ describe("formFoe tests", () => {
       f.input("job", { label: "Profession" });
     });
 
-    expect(form).toBe(
-      '<form action="#" method="post">' +
-        '<label for="job">Profession</label>' +
-        '<input name="job" type="text" value="hexlet">' +
-        "</form>",
-    );
+    expect(form).toBe(fixture("label"));
   });
 
   it("adds custom attributes to a label", () => {
@@ -144,13 +110,7 @@ describe("formFoe tests", () => {
       f.submit();
     });
 
-    expect(form).toBe(
-      '<form action="#" method="post">' +
-        '<label for="job" class="label-lg">Profession</label>' +
-        '<input name="job" type="text" value="hexlet">' +
-        '<input type="submit" value="Save">' +
-        "</form>",
-    );
+    expect(form).toBe(fixture("label-attributes"));
   });
 
   it("creates a complete form", () => {
@@ -160,14 +120,6 @@ describe("formFoe tests", () => {
       f.submit();
     });
 
-    expect(form).toBe(
-      '<form action="#" method="post">' +
-        '<label for="name">Name</label>' +
-        '<input name="name" type="text" value="rob">' +
-        '<label for="job">Job</label>' +
-        '<textarea cols="20" rows="40" name="job">hexlet</textarea>' +
-        '<input type="submit" value="Save">' +
-        "</form>",
-    );
+    expect(form).toBe(fixture("complete"));
   });
 });
