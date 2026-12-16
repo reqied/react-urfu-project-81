@@ -1,16 +1,27 @@
-import { Tag } from "./Tag";
+import { Tag } from "./Tag.js";
+import { FormBuilder } from "./FormBuilder.js";
 
 interface AttributeOptions {
   url?: string;
+  method?: string;
 }
 
 class HexletCode {
   public static formFor(
-    _template: Record<string, string>,
+    template: Record<string, string>,
     attributes: AttributeOptions,
-    _callback: () => void,
+    callback: (form: FormBuilder) => void,
   ) {
-    return new Tag("form", { action: attributes.url ?? "#", method: "post" }).toString();
+    const builder = new FormBuilder(template);
+    callback(builder);
+    return new Tag(
+      "form",
+      {
+        action: attributes.url ?? "#",
+        method: attributes.method ?? "post",
+      },
+      builder.toString(),
+    ).toString();
   }
 }
 
