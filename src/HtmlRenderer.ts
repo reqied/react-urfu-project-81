@@ -15,5 +15,5 @@ function renderField(field: Field): string {
 }
 
 export function renderForm({ action, method, fields }: Form): string {
-  return new Tag("form", { action, method }, fields.map(renderField).join("")).toString();
+  return new Tag("form", { method, action }, fields.map(renderField).join("")).toString();
 }
