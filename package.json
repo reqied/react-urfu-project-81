@@ -17,10 +17,12 @@
   "scripts": {
     "build": "tsc",
     "lint": "oxlint src __tests__",
+    "lint-fix": "oxlint --fix src __tests__",
     "format": "oxfmt --write src __tests__",
     "format:check": "oxfmt --check src __tests__",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
